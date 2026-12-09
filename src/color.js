@@ -39,12 +39,14 @@ export const cssGradient = (stops) =>
 
 /**
  * @param {number[]} values data values
- * @param {object} cfg  { mode: 'continuous'|'equal'|'quantile', classes, domainAuto, min, max, nice }
+ * @param {object} cfg  { mode: 'continuous'|'equal'|'quantile', classes, domainAuto, zeroBase, min, max, nice }
  */
 export function buildScale(stops, values, cfg) {
   const vals = values.filter(Number.isFinite).sort(d3.ascending);
   let min = cfg.domainAuto ? (vals[0] ?? 0) : +cfg.min;
   let max = cfg.domainAuto ? (vals[vals.length - 1] ?? 1) : +cfg.max;
+  // Anchor the range at 0 by default so colours are proportional to the value (56% sits mid-scale, not at the bottom).
+  if (cfg.domainAuto && (cfg.zeroBase ?? true) && vals.length) [min, max] = [Math.min(0, min), Math.max(0, max)];
   if (cfg.domainAuto && cfg.nice && vals.length) [min, max] = d3.scaleLinear().domain([min, max]).nice().domain();
   if (min === max) max = min + 1;
   const norm = (v) => Math.max(0, Math.min(1, (v - min) / (max - min)));
