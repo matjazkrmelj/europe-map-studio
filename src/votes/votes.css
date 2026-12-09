@@ -84,3 +84,15 @@ td input.num.changed { border-color: var(--warn); background: var(--warn-soft); 
 .font-status { display: grid; gap: 6px; }
 .font-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 .small-drop { padding: 12px; }
+
+@media (max-width: 760px) {
+  .votes-page #main { overflow: visible; padding: 12px 12px 20px; gap: 14px; }
+  .kpis { gap: 10px; }
+  .kpi { padding: 12px; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+  .kpi .ico { width: 36px; height: 36px; }
+  .kpi .val { font-size: 20px; }
+  .card-head, .card-body { padding: 12px; }
+  .stage { padding: 10px; }
+  /* Show the whole export preview, scaled down, instead of a sideways-scrolling slice. */
+  .stage svg { min-width: 0; }
+}

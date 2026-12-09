@@ -138,3 +138,23 @@ footer { padding: 14px 18px 24px; line-height: 1.5; }
 
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c2430; color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; z-index: 10; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 .stop .pos { flex-direction: row; color: var(--muted); }
+
+/* Phones and narrow windows: stack the page. Title and tool tabs on top, then the map or chart,
+   then the controls; the whole page scrolls instead of the sidebar. Shared by all three tools. */
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; height: auto; min-height: 100%; overflow: visible; }
+  /* Lift the sidebar's children into the page flow so the tabs can sit above the map. */
+  #sidebar { display: contents; }
+  #sidebar > * { order: 2; background: var(--panel); }
+  #sidebar > .brand, #sidebar > .app-tabs { order: 0; }
+  #sidebar > .brand { padding: 12px 14px 10px; }
+  #sidebar > .app-tabs { background: #fafbfd; }
+  #sidebar > :nth-child(3) { border-top: 1px solid var(--line); }
+  #main { order: 1; height: auto; padding: 12px 12px 14px; }
+  #mapWrap { flex: none; height: 62vh; height: 62svh; min-height: 320px; }
+  .topbar { justify-content: flex-start; }
+  .stats { justify-content: flex-start; }
+  .stat { padding: 4px 10px; min-width: 0; }
+  .hint { font-size: 11px; }
+  .zoom button { width: 38px; height: 38px; }
+}
