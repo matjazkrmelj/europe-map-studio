@@ -23,7 +23,7 @@ const defaults = () => ({
   aliases: {}, // learned manual matches: normalized label -> id
   eu: null, // EU average row found in the dataset: { label, value }; used by the bar chart tab
   stops: presetStops('Blues'),
-  scale: { mode: 'continuous', classes: 5, domainAuto: true, nice: false, min: 0, max: 100 },
+  scale: { mode: 'continuous', classes: 5, domainAuto: true, zeroBase: true, nice: false, min: 0, max: 100 },
   legend: { title: '', prefix: '', suffix: '', decimals: 1, position: 'bl', showNoData: true },
   style: { noData: '#d9dde3', border: '#ffffff', sea: '#eef4fa', borderWidth: 0.7 },
   labels: { mode: 'none', size: 10 },
@@ -41,6 +41,8 @@ function load() {
         ? { ...d[k], ...saved[k] }
         : saved[k];
     }
+    // States saved before the "Start at 0" option: start a manual range at 0 too, as the new default does.
+    if (saved.scale && saved.scale.zeroBase === undefined && !d.scale.domainAuto && +d.scale.min > 0) d.scale.min = 0;
     return d;
   } catch {
     return defaults();
@@ -658,7 +660,7 @@ $('evenStops').onclick = () => {
 // [element id, state path, kind]
 const BINDINGS = [
   ['scaleMode', 'scale.mode'], ['classes', 'scale.classes', 'num'], ['domainAuto', 'scale.domainAuto', 'bool'],
-  ['nice', 'scale.nice', 'bool'], ['dMin', 'scale.min', 'num'], ['dMax', 'scale.max', 'num'],
+  ['nice', 'scale.nice', 'bool'], ['zeroBase', 'scale.zeroBase', 'bool'], ['dMin', 'scale.min', 'num'], ['dMax', 'scale.max', 'num'],
   ['legendTitle', 'legend.title'], ['prefix', 'legend.prefix'], ['suffix', 'legend.suffix'],
   ['decimals', 'legend.decimals', 'num'], ['legendPos', 'legend.position'], ['showNoData', 'legend.showNoData', 'bool'],
   ['noData', 'style.noData'], ['border', 'style.border'], ['sea', 'style.sea'], ['borderWidth', 'style.borderWidth', 'num'],
@@ -681,6 +683,7 @@ function syncControls() {
   // Manual range defaults to the current data range the first time it is shown.
   $('domainManual').hidden = state.scale.domainAuto;
   $('niceWrap').hidden = !state.scale.domainAuto;
+  $('zeroWrap').hidden = !state.scale.domainAuto;
   $('classesWrap').style.visibility = state.scale.mode === 'continuous' ? 'hidden' : 'visible';
   $('bwOut').textContent = `${state.style.borderWidth}px`;
 }
